@@ -9,8 +9,8 @@ from config.city_tier import tier_1_cities , tier_2_cities
 class UserInput(BaseModel):
 
     age : Annotated[int , Field(..., gt = 0  , description = "enter the age of the user")]
-    weight : Annotated[int , Field(..., gt = 0 ,  description = "enter the weight of the user")]
-    height : Annotated[int , Field(..., gt = 0 , description  = 'enter the height of the user' )]
+    weight : Annotated[float , Field(..., gt = 0 ,  description = "enter the weight of the user")]
+    height : Annotated[float , Field(..., gt = 0 ,  description  = 'enter the height of the user' )]
     income_lpa : Annotated[int , Field(..., gt = 0 , description = 'enter the annual salary of the user')]
     smoker : Annotated[bool , Field(..., description = "Does user smoke ?")]
     city : Annotated[str , Field(..., description = 'users city')]
