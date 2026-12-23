@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#063a1c">
+<meta name="theme-color" content="#061d2b">
 <title>Premium Predictor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
 :root{--f:'DM Sans','Anek Devanagari',system-ui,sans-serif;--fd:'Bricolage Grotesque','Anek Devanagari',system-ui,sans-serif;
---g9:#063a1c;--pink:#ff4fa3;--pd:#b3165f;--cream:#fff3e6;--ink:#052612;--sand:#c9b59f;
---ground:#0a4d26;--ground2:#063a1c;--pi:#fff3e6;--pm:#bfe3cb;--card:#fff3e6;--mut:#4a6a55;--line:#d9c7b1;--bg:#f6e4cf;
---green:#14793c;--amber:#d98200;--r:24px}
-[data-theme=light]{--ground:#fff3e6;--ground2:#ffe3c8;--pi:#052612;--pm:#3f6a4e;--card:#fffaf3;--bg:#f6e8d6}
+--g9:#061d2b;--pink:#55e6d2;--pd:#167d78;--cream:#f3f7f2;--ink:#071c24;--sand:#a8c5bd;
+--ground:#073b3a;--ground2:#061d2b;--pi:#f3f7f2;--pm:#bfe3cb;--card:#f3f7f2;--mut:#4a6a55;--line:#c2d6cc;--bg:#e3f0e9;
+--green:#168c62;--amber:#d98200;--r:24px}
+[data-theme=light]{--ground:#eef6f2;--ground2:#d4e8df;--pi:#071c24;--pm:#3f6a4e;--card:#fbfdfb;--bg:#e3f0e9}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{font:400 16px/1.55 var(--f);background:var(--ground);color:var(--pi);padding:0 max(16px,env(safe-area-inset-left)) calc(110px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right));overflow-x:clip}
+body{font:400 16px/1.55 var(--f);background:var(--ground);color:var(--pi);padding:0 max(16px,env(safe-area-inset-left)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-right));overflow-x:clip}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:45;background:var(--ground)}
-#stage{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;background:radial-gradient(60% 55% at 70% 45%,#12803f 0%,transparent 70%),linear-gradient(180deg,var(--ground),var(--ground2))}
-[data-theme=light] #stage{background:radial-gradient(55% 50% at 70% 45%,#ffc6e0 0%,transparent 70%),linear-gradient(180deg,var(--ground),var(--ground2))}
-#stage.no3d{background:radial-gradient(34% 34% at 70% 45%,var(--pink) 0%,transparent 60%),radial-gradient(60% 55% at 70% 45%,#12803f 0%,transparent 70%),linear-gradient(180deg,var(--ground),var(--ground2))}
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;background:radial-gradient(60% 55% at 70% 45%,#12706a 0%,transparent 70%),linear-gradient(180deg,var(--ground),var(--ground2))}
+[data-theme=light] #stage{background:radial-gradient(55% 50% at 70% 45%,#b9eee5 0%,transparent 70%),linear-gradient(180deg,var(--ground),var(--ground2))}
+#stage.no3d{background:radial-gradient(34% 34% at 70% 45%,var(--pink) 0%,transparent 60%),radial-gradient(60% 55% at 70% 45%,#12706a 0%,transparent 70%),linear-gradient(180deg,var(--ground),var(--ground2))}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--cream);outline-offset:3px}[data-theme=light] :focus-visible{outline-color:var(--ink)}
@@ -30,10 +30,9 @@ header>*{pointer-events:auto}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .brand{display:flex;align-items:center;gap:10px;background:var(--g9);color:var(--cream);border:2px solid var(--pink);border-radius:999px;padding:6px 16px 6px 8px;box-shadow:0 4px 0 var(--pd)}
 .mark{width:30px;height:30px;border-radius:50%;background:var(--pink);display:grid;place-items:center;color:var(--ink);font:800 14px var(--fd)}
-.brand b{display:block;font:800 17px/1 var(--fd);letter-spacing:-.01em}.brand small{display:block;font:700 11px/1.1 var(--f);color:#ff9ccb;margin-top:2px}
-.pill{height:42px;min-width:42px;padding:0 14px;border-radius:999px;background:var(--g9);color:var(--cream);border:2px solid rgba(255,243,230,.25);box-shadow:0 3px 0 rgba(0,0,0,.35);font-weight:700;font-size:14px}.pill:active{transform:translateY(3px);box-shadow:none}
-main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding-top:calc(env(safe-area-inset-top,0px) + 100px)}
-.view{display:none;width:min(560px,100%)}.view.on{display:block}main.right .view{margin-left:auto}
+.brand b{display:block;font:800 17px/1 var(--fd);letter-spacing:-.01em}.brand small{display:block;font:700 11px/1.1 var(--f);color:#b5fff1;margin-top:2px}
+.pill{height:42px;min-width:42px;padding:0 14px;border-radius:999px;background:var(--g9);color:var(--cream);border:2px solid rgba(243,247,242,.25);box-shadow:0 3px 0 rgba(0,0,0,.35);font-weight:700;font-size:14px}.pill:active{transform:translateY(3px);box-shadow:none}
+main{position:relative;z-index:1;max-width:1240px;margin:0 auto;}
 h1{font:800 clamp(34px,5vw,56px)/.98 var(--fd);letter-spacing:-.035em;margin:18px 0;text-wrap:balance}
 #v-home>h1{font-size:clamp(40px,6vw,68px)}h1 em{font-style:normal;color:var(--pink)}[data-theme=light] h1 em{color:var(--pd)}
 h2{font:800 22px/1.1 var(--fd);letter-spacing:-.02em;color:inherit}
@@ -43,7 +42,7 @@ h2{font:800 22px/1.1 var(--fd);letter-spacing:-.02em;color:inherit}
 .card{background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:var(--r);padding:20px;margin-bottom:18px;box-shadow:0 8px 0 var(--sand),0 22px 30px rgba(0,0,0,.25)}
 label.l{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:14px 0 5px}
 input[type=text],input[type=number],select{width:100%;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px 14px}
-input.bad{border-color:var(--pd);background:#ffd9ea}
+input.bad{border-color:var(--pd);background:#d8fff6}
 ::placeholder{color:var(--mut);opacity:.8}
 .err{color:var(--pd);font-size:12px;font-weight:700;margin-top:3px;min-height:0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
@@ -62,7 +61,7 @@ input.bad{border-color:var(--pd);background:#ffd9ea}
 .tool{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-weight:700;font-size:14px;box-shadow:0 4px 0 var(--sand);transition:transform .12s,box-shadow .12s}
 .tool:active{transform:translateY(4px);box-shadow:none}
 .mid{display:flex;gap:16px;align-items:center;background:var(--g9);color:var(--cream);border:2px solid var(--pink);border-radius:24px;padding:16px 20px;margin:18px 0;position:relative;overflow:hidden;box-shadow:0 8px 0 var(--pd)}
-.mid::after{content:"";position:absolute;right:14px;top:14px;bottom:14px;border-right:3px dashed rgba(255,79,163,.6)}
+.mid::after{content:"";position:absolute;right:14px;top:14px;bottom:14px;border-right:3px dashed rgba(85,230,210,.6)}
 .mid .bt{width:66px;height:66px;border-radius:50%;background:var(--pink);color:var(--ink);border:2px solid var(--ink);display:grid;place-items:center;font:800 20px var(--fd);flex:none}
 .mid .nm{font:800 19px var(--fd)}.mid .sm{font-size:13px;opacity:.8;padding-right:18px}
 .ready{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
@@ -79,6 +78,7 @@ input.bad{border-color:var(--pd);background:#ffd9ea}
 .ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 26px var(--fd)}
 #ringC{transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1),stroke .3s}
 .chip{display:inline-block;padding:5px 14px;border-radius:10px;background:var(--pink);color:var(--ink);border:2px solid var(--ink);font:800 20px var(--fd);letter-spacing:.04em;text-transform:uppercase;box-shadow:0 4px 0 var(--pd)}
+.chip:not(.low):not(.med){background:#ff8a75;box-shadow:0 4px 0 #b84a38}
 .chip.low{background:#7ee2a8;box-shadow:0 4px 0 var(--green)}.chip.med{background:#ffc94d;box-shadow:0 4px 0 var(--amber)}
 .bars{margin-top:18px}
 .bar{display:grid;grid-template-columns:78px 1fr 52px;gap:10px;align-items:center;font-size:14px;font-weight:700;margin:10px 0}
@@ -89,14 +89,39 @@ input.bad{border-color:var(--pd);background:#ffd9ea}
 .note{font-size:13px;color:var(--mut);border-left:4px solid var(--pink);padding-left:12px;margin:14px 0}
 .item{display:block;width:100%;text-align:left;cursor:pointer}.item small{color:var(--mut)}.item div{font-weight:700}
 .empty{text-align:center;color:var(--pm);padding:40px 10px}
-nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92%,420px);display:flex;gap:4px;background:var(--g9);border:2px solid rgba(255,243,230,.22);border-radius:999px;padding:5px;z-index:40;box-shadow:0 12px 30px rgba(0,0,0,.4)}
-nav button{flex:1;display:grid;place-items:center;padding:7px 0;border-radius:999px;color:var(--cream);font-size:11px;font-weight:700}
-nav button.on{background:var(--pink);color:var(--ink);box-shadow:0 3px 0 var(--pd)}
-#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--g9);color:var(--cream);border:2px solid var(--pink);padding:11px 18px;border-radius:14px;z-index:60;font-size:14px;display:none;max-width:88%;text-align:center}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--g9);color:var(--cream);border:2px solid var(--pink);padding:11px 18px;border-radius:14px;z-index:60;font-size:14px;display:none;max-width:88%;text-align:center}
 .fade{animation:up .45s ease both}@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media(max-width:899px){.view{width:100%}#stage{opacity:.75}.brand small{display:none}}
 @media(max-width:420px){.grid2{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.scene{min-height:100svh;display:flex;align-items:center;padding:120px 0 80px}
+.col{width:min(560px,100%);min-width:0}.scene.right .col{margin-left:auto}
+.scene h1{font-size:clamp(44px,6.2vw,82px);margin:22px 0 20px}
+.big{font-size:clamp(36px,5vw,62px);line-height:.98;letter-spacing:-.035em;margin:20px 0;text-wrap:balance}
+.big em{font-style:normal;color:var(--accent,#55e6d2)}
+[data-theme=light] .big em,[data-theme=light] h1 em{color:#167d78}
+.lead{font-size:clamp(17px,1.8vw,20px);color:var(--pm);max-width:46ch;margin-bottom:28px}
+.links{display:flex;gap:4px;background:var(--g9);border:2px solid rgba(243,247,242,.2);border-radius:999px;padding:5px}
+.links a{color:var(--cream);text-decoration:none;font-weight:700;font-size:14px;padding:6px 13px;border-radius:999px}
+.links a:hover{background:rgba(85,230,210,.2)}
+.btn{display:inline-block;padding:17px 26px;border-radius:18px;border:2px solid var(--ink);background:#55e6d2;color:var(--ink);font:800 17px/1 var(--fd);text-decoration:none;box-shadow:0 6px 0 var(--pd),0 16px 24px rgba(0,0,0,.35);transition:transform .12s,box-shadow .12s}
+.btn.alt{background:#f3f7f2;box-shadow:0 6px 0 #a8c5bd,0 16px 24px rgba(0,0,0,.35)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(6px);box-shadow:none}
+.tags{list-style:none;padding:0;margin-top:34px}.tags li{font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;border:2px solid rgba(85,230,210,.45);background:var(--g9);color:var(--cream)}
+.steps{list-style:none;padding:0;display:grid;gap:16px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;gap:16px;background:#f3f7f2;color:var(--ink);border:2px solid var(--ink);border-radius:22px;padding:18px 20px;box-shadow:0 6px 0 #a8c5bd}
+.steps li::before{content:counter(s);width:56px;height:56px;border-radius:50%;background:#55e6d2;border:2px solid var(--ink);display:grid;place-items:center;font:800 24px var(--fd)}
+.steps b,.tile b{display:block;font:800 20px/1.15 var(--fd);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tile{background:#f3f7f2;color:var(--ink);border:2px solid var(--ink);border-radius:26px;padding:22px;box-shadow:0 8px 0 #a8c5bd,0 22px 30px rgba(0,0,0,.28)}
+.tile.hl{background:#55e6d2;box-shadow:0 8px 0 #167d78,0 22px 30px rgba(0,0,0,.28)}
+footer{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:24px 0 48px;color:var(--pm);font-size:14px}
+section{scroll-margin-top:0}
+@media(max-width:899px){
+.links,.brand small{display:none}
+.scene{align-items:flex-end;padding:110px 0 48px}
+.scene .col{width:calc(100% + 32px);margin:0 -16px;padding:max(90px,calc(42svh - 110px)) 16px 8px;background:linear-gradient(to bottom,transparent,var(--ground2) 260px)}
+}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.brand b{font-size:14px}}
 </style>
 </head>
 <body>
@@ -110,21 +135,35 @@ nav button.on{background:var(--pink);color:var(--ink);box-shadow:0 3px 0 var(--p
 </defs></svg>
 
 <header>
-  <div class="brand"><span class="mark">₹</span><span><b data-i="app">Premium Predictor</b><small data-i="app2">प्रीमियम अनुमान</small></span></div>
+  <div class="brand"><span class="mark">₹</span><span><b data-i="app">Premium Predictor</b></span></div>
+  <nav class="links"><a href="#how" data-i="nHow">How it works</a><a href="#factors" data-i="nFac">What we ask</a><a href="#estimate" data-i="nHome">Predict</a><a href="#history" data-i="nHist">History</a></nav>
   <div class="row" style="gap:8px"><button class="pill" id="langBtn" aria-label="Language">हिं</button><button class="pill" id="themeBtn" aria-label="Theme">◐</button></div>
 </header>
 
-<main>
-<section id="v-home" class="view on">
+<main id="top">
+<section class="scene" data-scene><div class="col">
   <span class="eyebrow"><i></i><span data-i="eye">AI insurance estimate</span></span>
   <h1><span data-i="hero">Know your premium</span> <em data-i="hero2">category first.</em></h1>
-  <p class="sub" data-i="sub">Enter your details. The model predicts Low, Medium or High.</p>
+  <p class="lead" data-i="sub"></p>
+  <div class="row" style="gap:16px"><a class="btn" href="#estimate" data-i="start">Get my estimate</a><a class="btn alt" href="#how" data-i="nHow">How it works</a></div>
+  <ul class="row tags"><li>Low · Medium · High</li><li data-i="t2"></li><li>English · हिंदी</li></ul>
+</div></section>
+<section class="scene right" id="how" data-scene><div class="col">
+  <h2 class="big"><span data-i="howA"></span> <em data-i="howB"></em></h2>
+  <ol class="steps"><li><div><b data-i="s1t"></b><span data-i="s1d"></span></div></li><li><div><b data-i="s2t"></b><span data-i="s2d"></span></div></li><li><div><b data-i="s3t"></b><span data-i="s3d"></span></div></li></ol>
+</div></section>
+<section class="scene" id="factors" data-scene><div class="col">
+  <h2 class="big"><span data-i="facA"></span> <em data-i="facB"></em></h2>
+  <div class="grid"><article class="tile hl"><b data-i="f1t"></b><span data-i="f1d"></span></article><article class="tile"><b data-i="f2t"></b><span data-i="f2d"></span></article><article class="tile"><b data-i="f3t"></b><span data-i="f3d"></span></article><article class="tile hl"><b data-i="f4t"></b><span data-i="f4d"></span></article></div>
+</div></section>
+<section class="scene right" id="estimate" data-scene><div class="col">
+  <h2 class="big" data-i="det">Your details</h2>
   <div class="ready"><div class="rd" id="rdSrv"><b></b><i></i><span>…</span></div><div class="rd" id="rdBmi"><b></b><i></i><span>…</span></div><div class="rd" id="rdAge"><b></b><i></i><span>…</span></div></div>
 
   <div class="mid"><div class="bt" id="bmiV">–</div><div><div class="nm" id="bmiL">BMI</div><div class="sm" id="bmiS"></div></div></div>
 
   <form class="card" id="form" novalidate>
-    <h2 data-i="det">Your details</h2>
+    
     <div class="grid2">
       <div><label class="l" for="age" data-i="age">Age</label><input type="number" id="age" min="1" max="119" value="30" inputmode="numeric"><div class="err" id="e-age"></div></div>
       <div><label class="l" for="income" data-i="inc">Annual income (LPA)</label><input type="number" id="income" min="0.1" step="0.1" value="10" inputmode="decimal"><div class="err" id="e-income"></div></div>
@@ -161,17 +200,14 @@ nav button.on{background:var(--pink);color:var(--ink);box-shadow:0 3px 0 var(--p
       <button class="tool" id="bAgain"><svg><use href="#i-redo"/></svg><span data-i="again">Try again</span></button>
     </div>
   </div>
-</section>
-
-<section id="v-hist" class="view"><h1 data-i="hist">Past predictions</h1><div id="histList"></div><button class="tool" id="clrHist" data-i="clr">Clear history</button></section>
 
 
+</div></section>
+<section class="scene" id="history" data-scene><div class="col">
+  <h2 class="big" data-i="hist">Past predictions</h2><div id="histList"></div><button class="tool" id="clrHist" data-i="clr">Clear history</button>
+</div></section>
 </main>
-
-<nav>
-  <button data-v="home" class="on"><svg><use href="#i-home"/></svg><span data-i="nHome">Predict</span></button>
-  <button data-v="hist"><svg><use href="#i-clock"/></svg><span data-i="nHist">History</span></button>
-</nav>
+<footer data-i="note"></footer>
 <div id="toast"></div>
 
 <script>
@@ -180,9 +216,9 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} } };
 
 const T = {
-en:{app:"Premium Predictor",app2:"प्रीमियम अनुमान",eye:"AI insurance estimate",hero:"Know your premium",hero2:"category first.",sub:"Enter your details. The model predicts Low, Medium or High.",det:"Your details",age:"Age",inc:"Annual income (LPA)",wt:"Weight (kg)",ht:"Height (m)",smk:"Are you a smoker?",city:"City",occ:"Occupation",go:"Predict premium category",pred:"Predicted category",note:"Model estimate only. Actual premiums depend on the insurer.",copy:"Copy",share:"Share",again:"Try again",hist:"Past predictions",clr:"Clear history",set:"Settings",save:"Save & test",nHome:"Predict",nHist:"History",nSet:"Settings",yes:"Yes",no:"No",copied:"Copied",empty:"No predictions yet.",conf:"Confidence",fix:"Please fix the highlighted fields.",conn:"Could not connect to the FastAPI server. Make sure it is running and CORS is enabled.",apiErr:"API error",srv:"Server",online:"Online",offline:"Offline",bmi:"BMI",age2:"Age band",saved:"Saved",under:"Underweight",normal:"Healthy weight",over:"Overweight",obese:"Obese",bmiHint:"Calculated from weight and height",req:"Required",rng:"Out of range",
+en:{nHow:"How it works",nFac:"What we ask",start:"Get my estimate",t2:"Takes a minute",howA:"Three steps to",howB:"your category.",s1t:"Fill in your details",s1d:"Age, body measurements, income, smoking, city and occupation.",s2t:"The model reads them",s2d:"Your answers go to the prediction server.",s3t:"See your result",s3d:"A Low, Medium or High category, with confidence.",facA:"What goes into",facB:"the estimate.",f1t:"Age and body",f1d:"Your age, weight and height. BMI is worked out for you.",f2t:"Smoking",f2d:"A simple yes or no.",f3t:"Work and income",f3d:"Occupation and yearly income in lakhs.",f4t:"City",f4d:"Where you live.",app:"Premium Predictor",app2:"प्रीमियम अनुमान",eye:"AI insurance estimate",hero:"Know your premium",hero2:"category first.",sub:"Enter your details. The model predicts Low, Medium or High.",det:"Your details",age:"Age",inc:"Annual income (LPA)",wt:"Weight (kg)",ht:"Height (m)",smk:"Are you a smoker?",city:"City",occ:"Occupation",go:"Predict premium category",pred:"Predicted category",note:"Model estimate only. Actual premiums depend on the insurer.",copy:"Copy",share:"Share",again:"Try again",hist:"Past predictions",clr:"Clear history",set:"Settings",save:"Save & test",nHome:"Predict",nHist:"History",nSet:"Settings",yes:"Yes",no:"No",copied:"Copied",empty:"No predictions yet.",conf:"Confidence",fix:"Please fix the highlighted fields.",conn:"Could not connect to the FastAPI server. Make sure it is running and CORS is enabled.",apiErr:"API error",srv:"Server",online:"Online",offline:"Offline",bmi:"BMI",age2:"Age band",saved:"Saved",under:"Underweight",normal:"Healthy weight",over:"Overweight",obese:"Obese",bmiHint:"Calculated from weight and height",req:"Required",rng:"Out of range",
 o:{retired:"Retired",freelancer:"Freelancer",student:"Student",government_job:"Government job",business_owner:"Business owner",unemployed:"Unemployed",private_job:"Private job"},steps:["Checking your inputs","Calculating BMI and age group","Asking the model","Preparing the result"]},
-hi:{app:"प्रीमियम अनुमान",app2:"Premium Predictor",eye:"AI बीमा अनुमान",hero:"पहले अपनी प्रीमियम",hero2:"श्रेणी जानें।",sub:"जानकारी भरें। मॉडल Low, Medium या High बताएगा।",det:"आपकी जानकारी",age:"उम्र",inc:"सालाना आय (LPA)",wt:"वज़न (किग्रा)",ht:"ऊँचाई (मी)",smk:"क्या आप धूम्रपान करते हैं?",city:"शहर",occ:"पेशा",go:"प्रीमियम श्रेणी बताएँ",pred:"अनुमानित श्रेणी",note:"यह केवल मॉडल का अनुमान है। असली प्रीमियम बीमा कंपनी तय करती है।",copy:"कॉपी",share:"शेयर",again:"फिर कोशिश करें",hist:"पिछले अनुमान",clr:"इतिहास मिटाएँ",set:"सेटिंग्स",save:"सहेजें और जाँचें",nHome:"अनुमान",nHist:"इतिहास",nSet:"सेटिंग्स",yes:"हाँ",no:"नहीं",copied:"कॉपी हुआ",empty:"अभी कोई अनुमान नहीं।",conf:"भरोसा",fix:"लाल निशान वाले खाने ठीक करें।",conn:"FastAPI सर्वर से जुड़ नहीं सके। सर्वर चालू और CORS सक्षम है, जाँचें।",apiErr:"API त्रुटि",srv:"सर्वर",online:"चालू",offline:"बंद",bmi:"BMI",age2:"आयु वर्ग",saved:"सहेजा गया",under:"कम वज़न",normal:"सामान्य वज़न",over:"ज़्यादा वज़न",obese:"मोटापा",bmiHint:"वज़न और ऊँचाई से निकाला गया",req:"ज़रूरी",rng:"सीमा से बाहर",
+hi:{nHow:"कैसे काम करता है",nFac:"हम क्या पूछते हैं",start:"अनुमान पाएँ",t2:"बस एक मिनट",howA:"तीन कदम में",howB:"आपकी श्रेणी।",s1t:"जानकारी भरें",s1d:"उम्र, वज़न-ऊँचाई, आय, धूम्रपान, शहर और पेशा।",s2t:"मॉडल पढ़ता है",s2d:"आपके जवाब सर्वर तक जाते हैं।",s3t:"नतीजा देखें",s3d:"Low, Medium या High श्रेणी, भरोसे के साथ।",facA:"अनुमान में",facB:"क्या लगता है।",f1t:"उम्र और शरीर",f1d:"उम्र, वज़न और ऊँचाई। BMI अपने आप निकलता है।",f2t:"धूम्रपान",f2d:"बस हाँ या ना।",f3t:"काम और आय",f3d:"पेशा और सालाना आय (लाख में)।",f4t:"शहर",f4d:"आप कहाँ रहते हैं।",app:"प्रीमियम अनुमान",app2:"Premium Predictor",eye:"AI बीमा अनुमान",hero:"पहले अपनी प्रीमियम",hero2:"श्रेणी जानें।",sub:"जानकारी भरें। मॉडल Low, Medium या High बताएगा।",det:"आपकी जानकारी",age:"उम्र",inc:"सालाना आय (LPA)",wt:"वज़न (किग्रा)",ht:"ऊँचाई (मी)",smk:"क्या आप धूम्रपान करते हैं?",city:"शहर",occ:"पेशा",go:"प्रीमियम श्रेणी बताएँ",pred:"अनुमानित श्रेणी",note:"यह केवल मॉडल का अनुमान है। असली प्रीमियम बीमा कंपनी तय करती है।",copy:"कॉपी",share:"शेयर",again:"फिर कोशिश करें",hist:"पिछले अनुमान",clr:"इतिहास मिटाएँ",set:"सेटिंग्स",save:"सहेजें और जाँचें",nHome:"अनुमान",nHist:"इतिहास",nSet:"सेटिंग्स",yes:"हाँ",no:"नहीं",copied:"कॉपी हुआ",empty:"अभी कोई अनुमान नहीं।",conf:"भरोसा",fix:"लाल निशान वाले खाने ठीक करें।",conn:"FastAPI सर्वर से जुड़ नहीं सके। सर्वर चालू और CORS सक्षम है, जाँचें।",apiErr:"API त्रुटि",srv:"सर्वर",online:"चालू",offline:"बंद",bmi:"BMI",age2:"आयु वर्ग",saved:"सहेजा गया",under:"कम वज़न",normal:"सामान्य वज़न",over:"ज़्यादा वज़न",obese:"मोटापा",bmiHint:"वज़न और ऊँचाई से निकाला गया",req:"ज़रूरी",rng:"सीमा से बाहर",
 o:{retired:"सेवानिवृत्त",freelancer:"फ़्रीलांसर",student:"छात्र",government_job:"सरकारी नौकरी",business_owner:"व्यापारी",unemployed:"बेरोज़गार",private_job:"निजी नौकरी"},steps:["इनपुट जाँचे जा रहे हैं","BMI और आयु वर्ग निकल रहा है","मॉडल से पूछा जा रहा है","नतीजा तैयार हो रहा है"]}};
 const OCC = ['retired','freelancer','student','government_job','business_owner','unemployed','private_job'];
 let lang = store.get("lang","en"), smoker = false, occ = "private_job", last = null;
@@ -282,7 +318,7 @@ function renderResult(r,animate){
 const summary=()=>last?`Insurance premium category: ${last.category} (confidence ${last.confidence}). Age ${last.input.age}, ${last.input.city}, ${last.input.occupation}, smoker: ${last.input.smoker}.`:"";
 $("#bCopy").onclick=()=>navigator.clipboard.writeText(summary()).then(()=>toast(t("copied")));
 $("#bShare").onclick=()=>navigator.share?navigator.share({title:"Premium category",text:summary()}).catch(()=>{}):$("#bCopy").click();
-$("#bAgain").onclick=()=>scrollTo({top:0,behavior:"smooth"});
+$("#bAgain").onclick=()=>$("#estimate").scrollIntoView({behavior:"smooth"});
 
 function saveHist(r){const h=store.get("hist",[]);h.unshift(r);store.set("hist",h.slice(0,30));renderHist()}
 function renderHist(){
@@ -291,7 +327,7 @@ function renderHist(){
   box.replaceChildren(...h.map(x=>{const b=document.createElement("button");b.className="card item";b.innerHTML="<small></small><div></div>";
     b.children[0].textContent=new Date(x.at).toLocaleString(lang==="hi"?"hi-IN":"en-IN",{dateStyle:"medium",timeStyle:"short"});
     b.children[1].textContent=`${x.category} · ${x.input.age}y · ${x.input.city}`;
-    b.onclick=()=>{last=x;$$("nav button")[0].click();renderResult(x,true);$("#result").scrollIntoView({behavior:"smooth"})};return b}));
+    b.onclick=()=>{last=x;renderResult(x,true);$("#result").scrollIntoView({behavior:"smooth"})};return b}));
 }
 $("#clrHist").onclick=()=>{store.set("hist",[]);renderHist()};
 
@@ -320,8 +356,8 @@ try{
   var mobile=innerWidth<900,N=mobile?9000:16000;
   var scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(45,1,0.1,50);camera.position.z=7;
   var group=new THREE.Group();scene.add(group);
-  var A=new Float32Array(N*3),B=new Float32Array(N*3),C=new Float32Array(N*3),seed=new Float32Array(N),size=new Float32Array(N),col=new Float32Array(N*3);
-  var PINK=new THREE.Color(0xff4fa3),CREAM=new THREE.Color(0xfff3e6),SOFT=new THREE.Color(0xff9ccb);
+  var A=new Float32Array(N*3),B=new Float32Array(N*3),C=new Float32Array(N*3),D=new Float32Array(N*3),seed=new Float32Array(N),size=new Float32Array(N),col=new Float32Array(N*3);
+  var PINK=new THREE.Color(0x55e6d2),CREAM=new THREE.Color(0xf3f7f2),SOFT=new THREE.Color(0xb5fff1);
   var R=Math.random,PI=Math.PI;
   /* Shape 1: protection shield with an embossed checkmark */
   function shield(acc){
@@ -338,75 +374,91 @@ try{
     z=0.28*(1-Math.min(1,Math.pow(Math.abs(x)/1.15,2)))+(R()-.5)*0.14;
     return [x,y,z];
   }
-  /* Shape 2: health heart with a medical cross */
-  function heart(acc){
-    if(acc){
-      if(R()<0.5)return [(R()-.5)*1.1,(R()-.5)*0.26+0.2,0.55+(R()-.5)*0.1];
-      return [(R()-.5)*0.26,(R()-.5)*1.1+0.2,0.55+(R()-.5)*0.1];
-    }
-    var t=R()*PI*2,hx=16*Math.pow(Math.sin(t),3),hy=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
-    var r=(R()<0.4)?1:Math.sqrt(R());
-    var z=(R()<0.5?-1:1)*0.45*Math.sqrt(Math.max(0,1-r*r))+(R()-.5)*0.06;
-    return [hx/11*r,hy/11*r+0.25,z];
+  /* ECG heartbeat line */
+  var ECG=[[-2.5,0],[-1.5,0],[-1.2,.35],[-.9,0],[-.5,0],[-.28,-.45],[0,1.8],[.32,-1.3],[.58,0],[1.05,0],[1.4,.65],[1.75,0],[2.5,0]],LEN=[0];
+  for(var q=1;q<ECG.length;q++)LEN[q]=LEN[q-1]+Math.hypot(ECG[q][0]-ECG[q-1][0],ECG[q][1]-ECG[q-1][1]);
+  function ecg(){
+    var d=R()*LEN[LEN.length-1],k=1;while(LEN[k]<d)k++;
+    var f=(d-LEN[k-1])/(LEN[k]-LEN[k-1]),u=ECG[k-1],v=ECG[k];
+    return [u[0]+(v[0]-u[0])*f+(R()-.5)*.11,u[1]+(v[1]-u[1])*f+(R()-.5)*.11,(R()-.5)*.3];
   }
-  /* Shape 3: umbrella (cover) with ribs, pole and hook handle */
-  function umbrella(acc){
-    var x,y,z;
-    if(acc){
-      if(R()<0.72)return [(R()-.5)*0.05,-1.5+R()*2.0,(R()-.5)*0.05];
-      var a=PI+R()*PI;
-      return [0.3+0.3*Math.cos(a)+(R()-.5)*0.04,-1.5+0.3*Math.sin(a)+(R()-.5)*0.04,(R()-.5)*0.04];
-    }
-    var th=R()*PI*2,ph=R()*1.5;
-    if(R()<0.35)th=Math.round(th/(PI/4))*(PI/4)+(R()-.5)*0.03;
-    var r=1.7*Math.sin(ph)*(1-0.09*Math.pow(Math.sin(4*th),2)*Math.pow(ph/1.5,6));
-    x=r*Math.cos(th);z=r*Math.sin(th);y=0.45+1.25*Math.cos(ph);
-    return [x+(R()-.5)*0.04,y+(R()-.5)*0.04,z+(R()-.5)*0.04];
+  /* DNA double helix with rungs */
+  function dna(acc){
+    var y=(R()-.5)*4.8,m=1;
+    if(acc){y=Math.round(y/.3)*.3;m=R()*2-1}else if(R()<.5)m=-1;
+    var w=y*2.2;
+    return [.95*Math.cos(w)*m+(R()-.5)*.09,y+(R()-.5)*.06,.95*Math.sin(w)*m+(R()-.5)*.09];
+  }
+  /* rupee coin */
+  function rupee(acc){
+    var x,y,t=R();
+    if(!acc&&R()<0.4){var a=R()*PI*2,r=1.72+(R()-.5)*0.16;return [r*Math.cos(a),r*Math.sin(a),(R()<0.5?-.14:.14)]}
+    var k=Math.floor(R()*5);
+    if(k===0){x=-.65+t*1.3;y=1}else if(k===1){x=-.65+t*1.3;y=.55}
+    else if(k===2){var q=-PI/2+t*PI;x=-.2+.55*Math.cos(q);y=.45+.55*Math.sin(q)}
+    else if(k===3){x=-.65+t*.45;y=-.1}else{x=-.45+t*1.0;y=-.1-t*1.05}
+    return [x+(R()-.5)*.09,y+(R()-.5)*.09,(R()-.5)*.24];
   }
   for(var i=0;i<N;i++){
     seed[i]=R();
-    var acc=(i%5===0),pa=shield(acc),pb=heart(acc),pc=umbrella(acc);
-    A[i*3]=pa[0];A[i*3+1]=pa[1];A[i*3+2]=pa[2];
-    B[i*3]=pb[0];B[i*3+1]=pb[1];B[i*3+2]=pb[2];
-    C[i*3]=pc[0];C[i*3+1]=pc[1];C[i*3+2]=pc[2];
+    var acc=(i%5===0);
+    var P=[shield(acc),ecg(),dna(acc),rupee(acc)],M=[1.35,1,1,1.2],OUT=[A,B,C,D];
+    for(var h=0;h<4;h++){
+      var pt=[P[h][0]*M[h],P[h][1]*M[h],P[h][2]*M[h]];
+      for(var j=0;j<3;j++)OUT[h][i*3+j]=pt[j];
+    }
     var c=acc?CREAM:(R()<0.3?SOFT:(R()<0.35?CREAM:PINK));
     col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;
-    size[i]=acc?0.07+R()*0.03:0.04+R()*0.04;
+    size[i]=acc?0.07+R()*0.03:0.035+R()*0.04;
   }
   var geo=new THREE.BufferGeometry();
   geo.setAttribute('position',new THREE.BufferAttribute(A,3));
-  geo.setAttribute('aA',new THREE.BufferAttribute(A,3));geo.setAttribute('aB',new THREE.BufferAttribute(B,3));geo.setAttribute('aC',new THREE.BufferAttribute(C,3));
+  geo.setAttribute('aA',new THREE.BufferAttribute(A,3));geo.setAttribute('aB',new THREE.BufferAttribute(B,3));geo.setAttribute('aC',new THREE.BufferAttribute(C,3));geo.setAttribute('aD',new THREE.BufferAttribute(D,3));
   geo.setAttribute('aSeed',new THREE.BufferAttribute(seed,1));geo.setAttribute('aSize',new THREE.BufferAttribute(size,1));geo.setAttribute('aColor',new THREE.BufferAttribute(col,3));
   var mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,
     uniforms:{uP:{value:0},uT:{value:0},uPx:{value:400},uL:{value:0}},
     vertexShader:[
-      'attribute vec3 aA; attribute vec3 aB; attribute vec3 aC; attribute float aSeed; attribute float aSize; attribute vec3 aColor;',
+      'attribute vec3 aA; attribute vec3 aB; attribute vec3 aC; attribute vec3 aD; attribute float aSeed; attribute float aSize; attribute vec3 aColor;',
       'uniform float uP; uniform float uT; uniform float uPx; uniform float uL;',
       'varying vec3 vC; varying float vShade;',
       'float stg(float x){ return smoothstep(0.0,1.0,clamp(x*1.5-aSeed*0.5,0.0,1.0)); }',
       'void main(){',
-      '  float s0=stg(uP); float s1=stg(uP-1.0);',
-      '  vec3 p=mix(mix(aA,aB,s0),aC,s1);',
-      '  float mid=(s0*(1.0-s0)+s1*(1.0-s1))*4.0;',
+      '  float s0=stg(uP); float s1=stg(uP-1.0); float s2=stg(uP-2.0); float s3=stg(uP-3.0);',
+      '  vec3 p=mix(mix(mix(mix(aA,aB,s0),aC,s1),aA,s2),aD,s3);',
+      '  float mid=(s0*(1.0-s0)+s1*(1.0-s1)+s2*(1.0-s2)+s3*(1.0-s3))*4.0;',
       '  p+=normalize(p+0.001)*mid*0.5*(aSeed-0.3);',
-      '  p+=0.025*vec3(sin(uT*1.3+aSeed*40.0),cos(uT*1.1+aSeed*31.0),sin(uT*0.9+aSeed*23.0));',
+      '  p+=0.025*vec3(sin(uT*0.5+aSeed*40.0),cos(uT*0.4+aSeed*31.0),sin(uT*0.35+aSeed*23.0));',
       '  vec4 mv=modelViewMatrix*vec4(p,1.0); gl_Position=projectionMatrix*mv;',
       '  float dep=clamp((-mv.z-5.0)/4.0,0.0,1.0); vShade=1.0-dep*0.6;',
-      '  vC=mix(aColor,vec3(0.03,0.30,0.14),uL*step(0.9,aColor.g));',
+      '  vC=mix(aColor,vec3(0.02,0.30,0.29),uL*step(0.9,aColor.g));',
       '  gl_PointSize=max(1.5,aSize*uPx/-mv.z);',
       '}'].join('\n'),
     fragmentShader:['varying vec3 vC; varying float vShade;','void main(){ float d=length(gl_PointCoord-0.5); if(d>0.5) discard; float a=smoothstep(0.5,0.15,d); gl_FragColor=vec4(vC*vShade,a*vShade); }'].join('\n')});
   var points=new THREE.Points(geo,mat);points.frustumCulled=false;group.add(points);
   var cc=document.createElement('canvas');cc.width=cc.height=256;
   var cx=cc.getContext('2d'),g=cx.createRadialGradient(128,128,0,128,128,128);
-  g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.18,'rgba(255,130,190,.95)');g.addColorStop(.5,'rgba(255,79,163,.35)');g.addColorStop(1,'rgba(255,79,163,0)');
+  g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.18,'rgba(130,245,228,.95)');g.addColorStop(.5,'rgba(85,230,210,.35)');g.addColorStop(1,'rgba(85,230,210,0)');
   cx.fillStyle=g;cx.fillRect(0,0,256,256);
   var core=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cc),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.9}));
   group.add(core);
-  var LAY_D=[[1.9,0,1],[-2.0,0,1],[2.1,0,.95]],LAY_M=[[0,1.35,.62],[0,1.35,.66],[0,1.45,.58]],CORE=[1.1,1.4,0.9];
-  var VIEWS=['v-home','v-hist'],mainEl=document.querySelector('main'),lastIdx=-1;
-  var mouse={x:0,y:0},mx=0,my=0;
-  addEventListener('pointermove',function(e){mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5},{passive:true});
+  var LAY_D=[[1.9,0,1],[-2.0,0,1],[2.1,0,.95],[-2.0,0,.95],[2.1,0,.9]],LAY_M=[[0,1.35,.52],[0,1.35,.47],[0,1.4,.47],[0,1.35,.52],[0,1.4,.5]],CORE=[1.6,1.9,1.1,1.4,1.6];
+  var secs=[].slice.call(document.querySelectorAll('[data-scene]'));
+  function progress(){
+    var idx=0,m=0;
+    secs.forEach(function(el,i){if(el.getBoundingClientRect().top<=1)idx=i});
+    /* change shape only when the next section is coming into view */
+    var next=secs[idx+1],start=innerHeight*0.6;
+    if(next)m=Math.min(1,Math.max(0,(start-next.getBoundingClientRect().top)/start));
+    return {idx:idx,m:m};
+  }
+  /* horizontal centre of the empty space beside a section's text */
+  function freeX(i){
+    var r=secs[i].querySelector('.col').getBoundingClientRect();
+    var px=secs[i].classList.contains('right')?r.left/2:(r.right+innerWidth)/2;
+    return (px-innerWidth/2)*2*7*Math.tan(22.5*Math.PI/180)/innerHeight;
+  }
+  var mouse={x:0},mx=0;
+  addEventListener('pointermove',function(e){mouse.x=e.clientX/innerWidth-.5},{passive:true});
   function resize(){
     var w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
     renderer.setPixelRatio(dpr);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
@@ -415,22 +467,21 @@ try{
   addEventListener('resize',resize);resize();
   var lastL=null,cur={p:0,x:LAY_D[0][0],y:0,s:1,core:1.9},clock=new THREE.Clock(),boost=0;
   function frame(){
-    var t=clock.getElapsedTime(),v=document.querySelector('.view.on'),idx=Math.max(0,VIEWS.indexOf(v&&v.id));
-    if(idx!==lastIdx){lastIdx=idx;mainEl.classList.toggle('right',idx%2===1)}
-    var a=(mobile?LAY_M:LAY_D)[idx],k=reduce?1:0.07;
-    cur.p+=(idx-cur.p)*k;cur.x+=(a[0]-cur.x)*k;cur.y+=(a[1]-cur.y)*k;cur.s+=(a[2]-cur.s)*k;cur.core+=(CORE[idx]-cur.core)*k;
-    mx+=(mouse.x-mx)*0.05;my+=(mouse.y-my)*0.05;
+    var t=clock.getElapsedTime(),pr=progress(),lay=mobile?LAY_M:LAY_D,n=Math.min(pr.idx+1,lay.length-1);
+    var a=lay[pr.idx],z=lay[n],e=pr.m*pr.m*(3-2*pr.m),k=reduce?1:0.028;
+    function mixv(u,v){return u+(v-u)*e}
+    cur.p+=(pr.idx+pr.m-cur.p)*k;cur.x+=((mobile?mixv(a[0],z[0]):mixv(freeX(pr.idx),freeX(n)))-cur.x)*k;cur.y+=(mixv(a[1],z[1])-cur.y)*k;cur.s+=(mixv(a[2],z[2])-cur.s)*k;cur.core+=(mixv(CORE[pr.idx],CORE[n])-cur.core)*k;
+    mx+=(mouse.x-mx)*0.05;
     if(window.__pulse){boost=1;window.__pulse=0}boost*=0.96;
     var isL=document.documentElement.dataset.theme==='light';
     if(isL!==lastL){lastL=isL;core.material.blending=isL?THREE.NormalBlending:THREE.AdditiveBlending;core.material.opacity=isL?.5:.9;core.material.needsUpdate=true}
     mat.uniforms.uL.value=isL?1:0;mat.uniforms.uP.value=cur.p;mat.uniforms.uT.value=reduce?0:t;
     group.position.set(cur.x,cur.y,0);group.scale.setScalar(cur.s*(1+boost*0.12));
-    group.rotation.y=(reduce?0:Math.sin(t*0.35)*0.38+boost*2)+mx*0.6;
-    group.rotation.x=my*0.4+(reduce?0:Math.sin(t*0.27)*0.12);
-    core.scale.setScalar(cur.core*(reduce?1:1+Math.sin(t*2.2)*0.08+boost*0.4));
-    renderer.render(scene,camera);requestAnimationFrame(frame);
+    group.rotation.y=(reduce?0:Math.sin(t*0.16)*0.55+boost*2)+mx*0.6;
+    core.scale.setScalar(cur.core*(reduce?1:1+Math.sin(t*1.1)*0.07+boost*0.4));
+    renderer.render(scene,camera);if(!reduce)requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  if(reduce){addEventListener('scroll',frame,{passive:true});frame()}else requestAnimationFrame(frame);
 })();
 }catch(e){document.getElementById("stage").classList.add("no3d")}
 });
