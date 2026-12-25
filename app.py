@@ -9,6 +9,14 @@ from schema.prediction_response import PredictionResponse
 app = FastAPI()
 
 
+from pathlib import Path
+from fastapi.responses import FileResponse
+
+@app.get("/", include_in_schema=False)
+def home():
+    return FileResponse(Path(__file__).parent / "frontend.html")
+
+
 
 
 from fastapi.middleware.cors import CORSMiddleware
@@ -23,9 +31,6 @@ app.add_middleware(
 
 
 
-@app.get('/')
-def home():
-    return {'message' : 'Insurance Premium Predictor'}
 
 @app.get('/health')
 def health_check():

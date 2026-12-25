@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -211,7 +211,7 @@ section{scroll-margin-top:0}
 <div id="toast"></div>
 
 <script>
-const DEFAULT_API = "http://127.0.0.1:8000/predict";
+const DEFAULT_API = '/predict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} } };
 
@@ -234,7 +234,7 @@ function applyLang(){
   renderHist();updateBmi();if(last)renderResult(last,false);
 }
 $("#langBtn").onclick=()=>{lang=lang==="en"?"hi":"en";store.set("lang",lang);applyLang()};
-document.documentElement.dataset.theme=store.get("theme","dark");
+document.documentElement.dataset.theme=store.get("theme","light");
 $("#themeBtn").onclick=()=>{const n=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=n;store.set("theme",n)};
 $$("nav button").forEach(b=>b.onclick=()=>{$$("nav button").forEach(x=>x.classList.toggle("on",x===b));$$(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+b.dataset.v));scrollTo(0,0)});
 
